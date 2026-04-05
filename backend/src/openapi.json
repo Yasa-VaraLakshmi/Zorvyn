@@ -1,0 +1,55 @@
+{
+  "openapi": "3.0.1",
+  "info": {
+    "title": "Finance Dashboard API",
+    "version": "1.0.0"
+  },
+  "paths": {
+    "/auth/register": { "post": { "summary": "Register user" } },
+    "/auth/login": { "post": { "summary": "Login and get JWT" } },
+    "/auth/me": { "get": { "summary": "Current user", "security": [{ "bearerAuth": [] }] } },
+    "/users": { "get": { "summary": "List users (admin)", "security": [{ "bearerAuth": [] }] } },
+    "/users/{id}/role": {
+      "patch": {
+        "summary": "Update user role (admin)",
+        "security": [{ "bearerAuth": [] }],
+        "parameters": [{ "name": "id", "in": "path", "required": true, "schema": { "type": "integer" } }]
+      }
+    },
+    "/users/{id}/status": {
+      "patch": {
+        "summary": "Update user status (admin)",
+        "security": [{ "bearerAuth": [] }],
+        "parameters": [{ "name": "id", "in": "path", "required": true, "schema": { "type": "integer" } }]
+      }
+    },
+    "/records": {
+      "get": { "summary": "List records (admin/analyst)", "security": [{ "bearerAuth": [] }] },
+      "post": { "summary": "Create record (admin)", "security": [{ "bearerAuth": [] }] }
+    },
+    "/records/{id}": {
+      "put": {
+        "summary": "Update record (admin)",
+        "security": [{ "bearerAuth": [] }],
+        "parameters": [{ "name": "id", "in": "path", "required": true, "schema": { "type": "integer" } }]
+      },
+      "delete": {
+        "summary": "Delete record (admin)",
+        "security": [{ "bearerAuth": [] }],
+        "parameters": [{ "name": "id", "in": "path", "required": true, "schema": { "type": "integer" } }]
+      }
+    },
+    "/dashboard/summary": {
+      "get": { "summary": "Dashboard summary (all roles)", "security": [{ "bearerAuth": [] }] }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "bearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "JWT"
+      }
+    }
+  }
+}
